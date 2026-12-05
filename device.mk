@@ -26,8 +26,14 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_PACKAGES += \
     libui_shim.vendor
 
+# Face unlock
+TARGET_PROVIDES_FACE_UNLOCK_HAL := true
+
 # GMS
 WITH_GMS_COMMS_SUITE := false
+
+# Quick Tap
+TARGET_SUPPORTS_QUICK_TAP := false
 
 # Input
 PRODUCT_COPY_FILES += \
@@ -47,7 +53,8 @@ DEVICE_PACKAGE_OVERLAYS += \
 PRODUCT_PACKAGES += \
     OPlusFrameworksResTarget \
     OPlusPenResTarget \
-    OPlusSettingsProviderResTarget \
+    OPlusSettingsProviderResTarget_CN \
+    OPlusSettingsProviderResTarget_GLO \
     OPlusSettingsResTarget \
     OPlusSystemUIResTarget \
     OPlusWifiResTarget
