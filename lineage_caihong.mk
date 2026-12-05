@@ -18,13 +18,22 @@ PRODUCT_DEVICE := caihong
 PRODUCT_MANUFACTURER := OnePlus
 PRODUCT_BRAND := OnePlus
 PRODUCT_MODEL := OPD2403
+
+# OEM identity used by system-side product variables and build fingerprints.
+PRODUCT_SYSTEM_BRAND := OnePlus
+PRODUCT_SYSTEM_NAME := OPD2403
+PRODUCT_SYSTEM_DEVICE := OP5DAAL1
+
 PRODUCT_CHARACTERISTICS := nosdcard,tablet
 
 PRODUCT_GMS_CLIENTID_BASE := android-oneplus
 
+PRODUCT_RELEASE_CONFIG_MAPS += \
+    $(LOCAL_PATH)/release/release_config_map.textproto
+
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="qssi_64-user 16 BP2A.250605.015 1789047268867 release-keys" \
-    BuildFingerprint=OnePlus/OPD2403IN/OP5DAAL1:16/UKQ1.231108.001/U.R4T3.31362f8-b6a7dc-bdc05c:user/release-keys \
+    BuildDesc="qssi_64-$(TARGET_BUILD_VARIANT) $(PLATFORM_VERSION) $(BUILD_ID) $${BUILD_NUMBER} release-keys" \
+    BuildFingerprint=OnePlus/$(PRODUCT_SYSTEM_NAME)/$(PRODUCT_SYSTEM_DEVICE):$(PLATFORM_VERSION)/$(BUILD_ID)/$${BUILD_NUMBER}:$(TARGET_BUILD_VARIANT)/release-keys \
     DeviceName=OP5DAAL1 \
     DeviceProduct=OPD2403 \
     SystemDevice=OP5DAAL1 \
